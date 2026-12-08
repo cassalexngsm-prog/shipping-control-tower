@@ -242,11 +242,25 @@ class Handler(BaseHTTPRequestHandler):
         self.send_body(303,extra={'Location':'/','Set-Cookie':self.cookie_header(token,SESSION_TTL)})
     def do_GET(self):
         if not self.host_ok():return
+        # Browser links can include tracking or cache-busting query parameters.
+        # Route by pathname, not the complete request target.
+        self.path=urlsplit(self.path).path or '/'
+        page=self.path in ('/','/index.html','/login','/login/')
+        api=self.path=='/api' or self.path.startswith('/api/')
         if not self.authorized():
-            if self.path=='/':self.send_body(200,LOGIN.replace('MESSAGE','').encode(),'text/html; charset=utf-8')
-            else:self.send_body(401,{'error':'Sign in required'})
+            if api:
+                self.send_body(401,{'error':'Sign in required'})
+            elif page:
+                self.send_body(200,LOGIN.replace('MESSAGE','').encode(),'text/html; charset=utf-8')
+            else:
+                self.send_body(303,extra={'Location':'/login'})
             return
-        if self.path=='/':self.send_body(200,(ROOT/'index.html').read_bytes(),'text/html; charset=utf-8');return
+        if self.path in ('/login','/login/'):
+            self.send_body(303,extra={'Location':'/'})
+            return
+        if self.path in ('/','/index.html'):
+            self.send_body(200,(ROOT/'index.html').read_bytes(),'text/html; charset=utf-8')
+            return
         if self.path=='/api/backup/download':
             # Authenticated download, same-site cookies, no cross-origin CORS.
             try:p=backup('manual');self.send_body(200,p.read_bytes(),'application/octet-stream',{'Content-Disposition':f'attachment; filename="{p.name}"'})
