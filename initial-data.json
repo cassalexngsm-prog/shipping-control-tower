@@ -1,0 +1,65 @@
+{
+  "state": {
+    "version": 2,
+    "fleet": [
+      {
+        "id": "demo-tanker-a",
+        "name": "DEMO TANKER A",
+        "imo": "",
+        "type": "MR",
+        "notes": [
+          {
+            "id": "demo-note-1",
+            "text": "Fictional training data only.",
+            "createdAt": null
+          }
+        ],
+        "schedule": [],
+        "voyages": [
+          {
+            "id": "demo-firm-1",
+            "no": "01",
+            "route": "Port Alpha → Port Beta",
+            "fields": [
+              [
+                "Load",
+                "Port Alpha"
+              ],
+              [
+                "Cargo",
+                "LSFO"
+              ],
+              [
+                "Qty",
+                "20,000 MT"
+              ],
+              [
+                "Laycan",
+                "09 Dec 2026 / 0001 - 11 Dec 2026 / 2359 LT"
+              ],
+              [
+                "Discharge",
+                "Port Beta"
+              ]
+            ],
+            "remarks": [
+              "Fictional pilot voyage."
+            ],
+            "freight": "",
+            "status": "firm",
+            "revision": 0,
+            "createdAt": null
+          }
+        ]
+      }
+    ],
+    "logs": []
+  },
+  "notionSnapshot": {
+    "master": {},
+    "ops": {},
+    "voyages": {}
+  },
+  "fuelReferences": {},
+  "rawMaxHints": {}
+}
