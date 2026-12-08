@@ -1,0 +1,2 @@
+# Control Tower V4.0 — Render pilot
+Fictional training data only. Do not enter company data. Free Render storage is ephemeral; database and backups may reset. Build: pip install -r requirements.txt. Start: python server.py init && python server.py serve. Set CT_BIND=0.0.0.0, CT_USER=operator, CT_PASSWORD to a unique password of at least 16 characters in Render, and CT_DATA_DIR=/tmp/control-tower-pilot. Render provides PORT and RENDER_EXTERNAL_URL. No credentials or operational data belong in this repository.
